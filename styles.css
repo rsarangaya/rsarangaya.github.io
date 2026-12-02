@@ -304,3 +304,11 @@ body.intro-pop > *:not(.fx-layer) { animation: introPop 1s cubic-bezier(.2,.8,.2
   background: rgba(109, 139, 255, .1); border: 1px solid rgba(109, 139, 255, .3);
 }
 .fx-cover-title { font-size: clamp(48px, 11vw, 120px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+
+/* ===== Credits ===== */
+.credits { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+.credits strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 6px; }
+.credits ul { margin: 0 !important; padding-left: 16px; font-size: 12.5px !important; }
+.credits li { margin-bottom: 3px; }
+.credits a { color: #c7d2fe; text-decoration: none; }
+.credits a:hover { text-decoration: underline; }
