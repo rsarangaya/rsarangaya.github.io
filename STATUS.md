@@ -20,7 +20,7 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 | `projects.html` | Project cards with All / Games / Tools & Apps filters and the AI disclaimer |
 | `resume.html` | Resume PDF viewer with Download and Open in new tab buttons |
 | `styles.css` | Shared styles for all pages (dark theme, cards, badges, effects) |
-| `main.js` | Scroll reveal animations, project filters, footer year |
+| `main.js` | Scroll reveals, hero entrance, stat count-up, card tilt, magnetic buttons, ripples, scroll bar, project filters, footer year |
 | `fx.js` | Page effects: intro explosion, slice transition, fire transition, sounds |
 | `RomeoDP.jpg` | Profile photo |
 | `RomeoSarangayaResume.pdf` | Resume |
@@ -31,15 +31,22 @@ Each page also has a small inline script in `<head>` that hides the page until t
 
 | Effect | When it plays | Length |
 |--------|---------------|--------|
-| Explosion intro (charge, boom, shockwave reveal) | First page load in a browser session, except Projects and Resume | ~2 s |
-| Anime slice (3 slashes, pieces fall) | Every visit to Projects: link clicks, refresh, back/forward, direct visits | ~2.5 s |
-| Fire burn (burns from the click point and bottom corners) | Every visit to Resume, same triggers as above | ~2 s |
+| Explosion intro (charge, white hit-stop, colour-split shockwaves, light rays, drifting embers) | First page load in a browser session, except Projects and Resume | ~2.5 s |
+| Anime slice (3 slashes with spark sprays and jolts, negative-flash hit-stop, pieces hop then fall) | Every visit to Projects: link clicks, refresh, back/forward, direct visits | ~2.5 s |
+| Fire burn (ignition flash and jolt, burns from the click point and bottom corners, rising embers) | Every visit to Resume, same triggers as above | ~2 s |
 
 - On a link click, the current page is cut or burned away to reveal the target page loading behind it. On a direct visit, a "Projects" or "Resume" title card is used instead.
 - Sounds are generated in code with the Web Audio API (no audio files).
 - Skipped for visitors whose system is set to reduce motion (on Windows: Animation effects off).
 - Ctrl/Cmd/middle-click and links that open in a new tab behave normally.
 - Tested in headless Chromium (desktop and phone sizes). Not yet tested on Safari or Firefox.
+
+## Everyday motion (`main.js` + `styles.css`)
+- Scroll reveals rise, un-tilt and un-blur with a springy overshoot, staggered within each batch. They wait for the intro explosion so they play once the page is visible.
+- Home hero slides in line by line after the explosion; the photo spins in. Stats count up from zero, then pop.
+- Cards tilt toward the pointer with a spotlight glow (mouse only). Buttons lean toward the pointer, shine on hover, and ripple on click.
+- Project filter changes pop the remaining cards in. A gradient scroll-progress bar sits at the top. Soft glow orbs drift behind the page.
+- All of it is off when the system asks for reduced motion. Continuous animations use opacity, transform or translate only; they pause inside the transition snapshots.
 
 ### Known limitations
 - Browsers block sound until the visitor has clicked something on the site, so the first explosion is usually silent.
