@@ -312,3 +312,6 @@ body.intro-pop > *:not(.fx-layer) { animation: introPop 1s cubic-bezier(.2,.8,.2
 .credits li { margin-bottom: 3px; }
 .credits a { color: #c7d2fe; text-decoration: none; }
 .credits a:hover { text-decoration: underline; }
+
+.badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.project-top { flex-wrap: wrap; }
